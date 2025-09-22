@@ -1,0 +1,252 @@
+/* --- Global Styles & Resets --- */
+
+/* The universal selector (*) targets every element on the page. */
+* {
+    /* We reset margin and padding to zero to remove default browser spacing. */
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    /* Sets the default font for the entire page. 'Poppins' is the primary, 
+       with 'sans-serif' as a fallback if Poppins doesn't load. */
+    font-family: 'Poppins', sans-serif;
+    background-color: #f4f7fc;
+    color: #333; 
+    line-height: 1.6; 
+    padding: 20px; 
+}
+
+/* --- Main Application Container --- */
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* --- Header Section --- */
+
+header {
+    text-align: center; 
+    margin-bottom: 2rem; 
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 1rem;
+}
+
+header h1 {
+    color: #0056b3; 
+    font-weight: 600;
+}
+
+header .description {
+    max-width: 800px;
+    margin: 0.5rem auto 0; 
+    color: #666; 
+}
+
+/* --- Main Layout (Form & Table) --- */
+
+.main-content {
+    display: flex;
+    gap: 2rem; 
+    flex-wrap: wrap; 
+    align-items: flex-start;
+}
+
+/* This rule applies to both the form and table containers. */
+.form-container,
+.display-container {
+    flex: 1;
+    min-width: 300px;
+}
+
+.form-container h2, 
+.display-container h2 {
+    margin-top: 0;       
+    color: #333;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+}
+
+/* --- Form Element Styling --- */
+
+.input-group {
+    margin-bottom: 1rem;
+}
+
+.input-group label {
+    display: block; 
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #555;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* Styles for when a user clicks into an input field. */
+.input-group input:focus {
+    outline: none;
+    border-color: #0056b3;
+    box-shadow: 0 0 5px rgba(0, 86, 179, 0.2);
+}
+
+/* --- Form Validation Error Styling --- */
+
+.input-group .error-message {
+    color: #e74c3c; 
+    font-size: 0.8rem;
+    display: none; 
+    margin-top: 5px;
+}
+
+/* When an input-group has an 'error' class (added by JavaScript)... */
+.input-group.error input {
+    border-color: #e74c3c; 
+}
+.input-group.error .error-message {
+    display: block; 
+}
+
+/* --- Button Styling --- */
+
+.submit-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.submit-btn:hover {
+    background-color: #0056b3; 
+}
+.submit-btn:active {
+    transform: scale(0.98);
+}
+/* --- Student Table Styling --- */
+
+.table-wrapper {
+    max-height: 400px; 
+    overflow-y: auto; 
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    overflow-x: auto; 
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed; 
+    overflow-wrap: break-word;
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #e0e0e0; 
+    border-right: 1px solid #e0e0e0;  
+}
+
+thead th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    position: sticky;
+    top: 0;
+}
+
+/* This removes the right border from the last column for a cleaner look. */
+th:last-child, 
+td:last-child {
+    border-right: none;
+}
+
+tbody tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* "Edit" and "Delete" buttons inside the table. */
+.action-btn {
+    padding: 5px 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    color: white;
+    margin-right: 5px;
+    font-size: 0.8rem;
+    transition: opacity 0.3s;
+    width: 75px; 
+    text-align: center;
+}
+.action-btn:hover {
+    opacity: 0.8;
+}
+
+.edit-btn { background-color: #ffc107; } 
+.delete-btn { background-color: #dc3545; } 
+
+/* --- Toast Notification Styling --- */
+/* These styles control the success/error pop-up messages. */
+.toast {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 10px 20px;
+    border-radius: 5px;
+    color: white;
+    font-weight: 500;
+    z-index: 1000; 
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s, top 0.5s;
+}
+/* The 'show' class (added by JavaScript) makes the toast visible. */
+.toast.show {
+    top: 50px;
+    opacity: 1;
+    visibility: visible;
+}
+.toast.success { background-color: #28a745; }
+.toast.error { background-color: #dc3545; } 
+
+
+/* --- Responsiveness (Media Queries) --- */
+/* These rules apply different styles based on the screen width. */
+
+/* For tablets and smaller devices (1024px or less). */
+@media (max-width: 1024px) {
+    .main-content {
+        flex-direction: column;
+    }
+}
+
+/* For mobile phones (640px or less). */
+@media (max-width: 640px) {
+    body {
+        padding: 10px;
+    }
+    .container {
+        padding: 1rem;
+    }
+    th, td {
+        padding: 8px 10px;
+        font-size: 0.9rem;
+    }
+}
